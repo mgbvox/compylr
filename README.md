@@ -273,16 +273,16 @@ only when the generated body saves more than that conversion costs.
 <!-- benchmark:summary -->
 | workload | compiled | interpreted | speedup |
 | --- | ---: | ---: | ---: |
-| `dynamic.knapsack` | 10.25us | 214.32us | **20.9x** |
-| `arithmetic.collatz_length` | 0.24us | 4.11us | **16.9x** |
-| `arithmetic.collatz_length (Rust behavior)` | 0.25us | 4.09us | **16.2x** |
+| `dynamic.knapsack` | 13.17us | 222.48us | **16.9x** |
+| `arithmetic.collatz_length` | 0.34us | 4.88us | **14.6x** |
+| `arithmetic.collatz_length (Rust behavior)` | 0.36us | 4.87us | **13.4x** |
 | … | | | |
-| `text.total_length` | 13.40us | 9.59us | **0.7x** |
-| `text.word_count` | 24.58us | 16.46us | **0.7x** |
-| `sorting.binary_search` | 2.60us | 0.55us | **0.2x** |
-| `reference (never compiled)` | 32.82us | 30.73us | not resolvable |
+| `text.total_length` | 14.28us | 10.95us | **not resolvable** |
+| `text.word_count` | 26.18us | 18.29us | **0.7x** |
+| `sorting.binary_search` | 2.69us | 0.70us | **0.3x** |
+| `reference (never compiled)!` | 35.85us | 35.93us | not resolvable |
 
-_scale 1 — measured on Linux x86_64, Python 3.12.14, 2026-08-29._
+_scale 1 — measured on Linux x86_64, Python 3.12.16, 2026-12-15._
 <!-- /benchmark:summary -->
 
 The `reference` row is never compiled, so its ratio is what "no difference" looks like on the

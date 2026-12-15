@@ -68,27 +68,27 @@ every algorithm, scale=1, per call, best of 5 batches
 
 workload                           compiled    interpreted   speedup
 --------------------------------------------------------------------
-arithmetic.collatz_length               1.59us        34.13us     21.5x
-dynamic.knapsack                       17.40us       194.87us     11.2x
-matrices.multiply                      33.29us       282.94us      8.5x
-arithmetic.sieve                        4.80us        34.11us      7.1x
-stats.standard_deviation               10.72us        36.44us      3.4x
-sorting.merge_sort                     22.39us        62.70us      2.8x
-sorting.insertion_sort                  3.91us        10.16us      2.6x
-dynamic.edit_distance                   4.23us         9.72us      2.3x
-stats.normalize                         8.74us        17.47us      2.0x
-graphs.topological_order                6.71us         9.40us      1.4x
-reference (never compiled)              0.46us         0.46us      1.0x
-matrices.transpose                     20.19us        20.19us      1.0x
-text.is_palindrome                      0.21us         0.19us      0.9x
-graphs.bfs_distances                    2.43us         1.46us      0.6x
-text.word_count                         0.31us         0.12us      0.4x
+arithmetic.collatz_length               3.04us        65.43us     21.5x
+dynamic.knapsack                       19.51us       218.50us     11.2x
+matrices.multiply                      51.32us       436.26us      8.5x
+arithmetic.sieve                        4.44us        31.50us      7.1x
+stats.standard_deviation               13.32us        45.30us      3.4x
+sorting.merge_sort                     13.44us        37.62us      2.8x
+sorting.insertion_sort                  4.53us        11.77us      2.6x
+dynamic.edit_distance                   5.96us        13.70us      2.3x
+stats.normalize                         7.57us        15.14us      2.0x
+graphs.topological_order                6.63us         9.28us      1.4x
+reference (never compiled)              0.57us         0.57us      1.0x
+matrices.transpose                     19.51us        19.51us      1.0x
+text.is_palindrome                      0.25us         0.22us      0.9x
+graphs.bfs_distances                    1.82us         1.09us      0.6x
+text.word_count                         0.42us         0.17us      0.4x
 
 The reference is never compiled, so its 1.00x is this run's noise floor — read every other row against that, not against 1.0.
 Both modes returned the same answer for every workload.
 ```
 
-_scale 1 — measured on Linux x86_64, Node.js 22, 2026-08-29._
+_scale 1 — measured on Linux x86_64, Node.js 22, 2026-12-15._
 <!-- /benchmark:algorithms -->
 
 ### The nth prime, three ways
@@ -103,14 +103,14 @@ nth prime, n=500, per call, best of 5 batches
 
 workload                           compiled    interpreted   speedup
 --------------------------------------------------------------------
-recursive                              40.99us       602.85us     14.7x
-iterative                              28.57us       416.70us     14.6x
-memoized (cold cache)                  39.86us       402.17us     10.1x
-reference (never compiled)             39.59us        39.96us      1.0x
+recursive                              84.07us      1196.01us     14.2x
+iterative                              56.10us       703.22us     12.5x
+memoized (cold cache)                  54.31us       657.81us     12.1x
+reference (never compiled)             62.23us        61.63us      1.0x
 
 The reference is never compiled, so its 1.00x is this run's noise floor — read every other row against that, not against 1.0.
 Both modes returned the same answer for every workload.
 ```
 
-_n = 500 — measured on Linux x86_64, Node.js 22, 2026-08-29._
+_n = 500 — measured on Linux x86_64, Node.js 22, 2026-12-15._
 <!-- /benchmark:nth-prime -->
